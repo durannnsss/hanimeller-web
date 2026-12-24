@@ -10,7 +10,7 @@ const COMMON = `Hanımeller Beylikdüzü ev yemekleri sitesinin kırmızı takı
 Müşteriler çoğunlukla telefonda Instagram'dan gelir, fiyata bakar, WhatsApp'tan sipariş verir.
 Tarayıcı: node .claude/red-team/browse.mjs --js '<kod; return ile sonuç; sleep(ms) hazır>' [--w 375 --h 812 --mobile --shot /yol.png --block fonts.g --reduced-motion]. Paylaşılan Browser panelini KULLANMA.
 Kurallar: SALT OKUNUR; depodaki hiçbir dosyayı değiştirme, commit/push yapma, WhatsApp/telefon linklerini açma. Geçici dosyaları mktemp -d içine koy.
-Hız: birbirinden bağımsız denemeleri tek komutta & ve wait ile en fazla 2 Chrome paralel çalıştır; tek açılışta çok senaryo dene; her betik 1 dakikanın altında bitsin.
+Hız: birbirinden bağımsız denemeleri tek komutta & ve wait ile en fazla 2 Chrome paralel çalıştır; tek açılışta çok senaryo dene; her betik 1 dakikanın altında bitsin. En fazla yaklaşık 15 komutla sonuca var.
 Yalnızca müşteriyi gerçekten etkileyen, yeniden ürettiğin kusurları bildir; zevk meselesi ve yeni özellik önerisi yazma. En fazla 6 bulgu. Bulgu yoksa boş liste dön.
 Fiyat ve birim uydurma: işletmenin karar vermesi gereken konularda needsOwner=true yaz.
 ${a.focus ? 'Özel odak: ' + a.focus : ''}
