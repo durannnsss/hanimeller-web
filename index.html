@@ -104,7 +104,7 @@ h1 em{font-style:italic;color:var(--gold)}
 
 /* ---------- menu ---------- */
 .menu{padding:1rem 0 2rem}
-.cat{scroll-margin-top:150px;margin-bottom:2.2rem}
+.cat{scroll-margin-top:calc(var(--sticky,168px) + 14px);margin-bottom:2.2rem}
 .cat-h{display:flex;align-items:baseline;gap:.8rem;margin:0 0 .8rem;padding:0 .25rem}
 .cat-h h3{font-family:var(--serif);font-weight:500;font-size:1.65rem;letter-spacing:.02em}
 .cat-h small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
@@ -372,46 +372,57 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
 /* ======================================================
    FİYAT LİSTESİ — güncellemek için sadece burayı değiştir
    u: "kg" | "adet" | "porsiyon" | ""   d: açıklama (isteğe bağlı)
+   s: aramada kategorideki TÜM ürünleri getirecek kelimeler
    ====================================================== */
 const MENU = [
-  { id:"tuzlu", name:"Tuzlular", sub:"Mezeler & Salatalar", items:[
-    { n:"Yaprak Sarma", u:"kg", p:700, d:"İncecik sarılmış, taptaze el yapımı" },
-    { n:"Lahana Sarması", u:"kg", p:750, d:"Zeytinyağlı · Etli +250 ₺" },
-    { n:"Kuru Dolma", u:"", p:800 },
+  { id:"tuzlu", s:"tuzlu meze", name:"Tuzlular", sub:"Mezeler & Salatalar", items:[
+    { n:"Yaprak Sarma", u:"kg", p:850, d:"İncecik sarılmış, taptaze el yapımı" },
+    { n:"Lahana Sarması", u:"kg", p:1000, d:"Zeytinyağlı · Etli +250 ₺" },
+    { n:"Kuru Dolma", u:"", p:850 },
     { n:"Girit Ezmesi", u:"", p:750 },
-    { n:"Mercimek Köftesi / Topları", u:"", p:450 },
-    { n:"Kısır", u:"", p:450 },
+    { n:"Mercimek Köftesi / Topları", u:"", p:650 },
+    { n:"Fellah Köftesi", u:"", p:700 },
+    { n:"Kısır", u:"kg", p:650 },
     { n:"Kinoalı Kısır", u:"", p:600, d:"Glutensiz" },
-    { n:"Patates Salatası", u:"", p:550 },
-    { n:"Rus Makarnası", u:"", p:450 },
-    { n:"Şehriye Salatası", u:"", p:500 },
+    { n:"Patates Salatası", u:"", p:600 },
+    { n:"Hardallı Patates Salatası", u:"", p:650 },
+    { n:"Rus Makarnası", u:"", p:550 },
+    { n:"Şehriye Salatası", u:"", p:550 },
+    { n:"Şehriyeli Tavuk Salatası", u:"", p:700 },
+    { n:"Çerkez Tavuğu Salatası", u:"", p:750 },
+    { n:"Pancarlı Kuskus Salatası", u:"", p:650 },
+    { n:"Elmalı Pancar Salatası", u:"", p:650 },
+    { n:"Börülce Salatası", u:"", p:650 },
+    { n:"Maş Fasulyesi Salatası", u:"", p:650 },
     { n:"Havuç Tarator", u:"", p:500 },
     { n:"Şakşuka", u:"", p:550 },
     { n:"Haydari", u:"", p:500 },
     { n:"Yoğurtlu Semizotu", u:"", p:450 },
     { n:"İçli Köfte", u:"adet", p:75, d:"Minimum 10 adet" },
   ]},
-  { id:"kanepe", name:"Kanepe & Mini", sub:"Davetlik atıştırmalıklar", items:[
-    { n:"Mini Burger", u:"adet", p:90 },
+  { id:"kanepe", s:"mini atıştırmalık davet", name:"Kanepe & Mini", sub:"Davetlik atıştırmalıklar", items:[
+    { n:"Mini Burger", u:"adet", p:110, d:"Dana kıyma köfteli mini hamburger" },
     { n:"Mini Wrap", u:"adet", p:100, d:"Tavuklu veya ton balıklı" },
     { n:"Somon Füme & Krem Peynirli Kanepe", u:"adet", p:60 },
     { n:"Avokado & Hindi Füme & Labneli Kanepe", u:"adet", p:60 },
     { n:"Pesto Soslu & Domates & Peynirli Kanepe", u:"adet", p:35 },
     { n:"Kaşar & Salam & Zeytin Ezmeli Kanepe", u:"adet", p:35 },
   ]},
-  { id:"hamur", name:"Börek & Hamur İşi", sub:"Fırından", items:[
+  { id:"hamur", s:"hamur işi fırın", name:"Börek & Hamur İşi", sub:"Fırından", items:[
     { n:"Çıtır Börek", u:"kg", p:850, d:"Ispanaklı · Peynirli · Patatesli — Kıymalı +150 ₺" },
     { n:"Muska Böreği", u:"adet", p:70, d:"Minimum 10 adet" },
-    { n:"Poğaça Çeşitleri", u:"adet", p:35, d:"Sakallı · Peynirli · Sade · Haşhaşlı · Zeytinli" },
+    { n:"Sakallı Poğaça", u:"adet", p:40 },
+    { n:"Poğaça Çeşitleri", u:"adet", p:35, d:"Peynirli · Sade · Haşhaşlı · Zeytinli" },
   ]},
-  { id:"dondurulmus", name:"Dondurulmuş", sub:"Evde pişir, taze sun", items:[
+  { id:"dondurulmus", s:"dondurulmuş donuk buzluk", name:"Dondurulmuş", sub:"Evde pişir, taze sun", items:[
     { n:"Börek Çeşitleri", u:"kg", p:750, d:"Süsle, fırına at · 1 kg ≈ 30 adet" },
     { n:"Yaprak Sarma", u:"kg", p:650, d:"Pişirilmemiş" },
     { n:"İçli Köfte", u:"adet", p:70 },
   ]},
-  { id:"kek", name:"Kekler", sub:"Ev usulü", items:[
-    { n:"Islak Kek", u:"", p:550 },
-    { n:"Sade / Kakaolu / Mozaik Kek", u:"", p:500 },
+  { id:"kek", s:"kek", name:"Kekler", sub:"Ev usulü", items:[
+    { n:"Islak Kek", u:"", p:650 },
+    { n:"Sade / Mozaik Kek", u:"", p:600 },
+    { n:"Kakaolu Kek", u:"", p:500 },
     { n:"Limonlu / Havuçlu Kek", u:"", p:550 },
     { n:"Orman Meyveli Crumble Kek", u:"", p:800 },
     { n:"Prenses Kek", u:"", p:800 },
@@ -420,9 +431,9 @@ const MENU = [
     { n:"Muffin", u:"adet", p:50 },
     { n:"Kremalı Cupcake", u:"adet", p:75 },
   ]},
-  { id:"tatli", name:"Tatlılar", sub:"Şerbetli & Sütlü", items:[
+  { id:"tatli", s:"tatlı", name:"Tatlılar", sub:"Şerbetli & Sütlü", items:[
     { n:"Revani", u:"", p:600 },
-    { n:"Şekerpare", u:"", p:600 },
+    { n:"Şekerpare", u:"", p:700 },
     { n:"Triliçe", u:"", p:1000 },
     { n:"Profiterol", u:"", p:800 },
     { n:"Cheesecake (Bütün)", u:"", p:1500 },
@@ -430,15 +441,16 @@ const MENU = [
     { n:"Porsiyonluk Tart", u:"adet", p:150 },
     { n:"Tartolet", u:"adet", p:30 },
   ]},
-  { id:"cup", name:"Cup Tatlıları", sub:"Minimum 8 adet", items:[
+  { id:"cup", s:"cup tatlı", name:"Cup Tatlıları", sub:"Minimum 8 adet", items:[
     { n:"Magnolia", u:"adet", p:90 },
     { n:"Spoonful", u:"adet", p:90 },
     { n:"Tiramisu", u:"adet", p:90 },
     { n:"Dubai Tatlısı", u:"adet", p:150 },
   ]},
-  { id:"kurabiye", name:"Kurabiyeler", sub:"Çay saati", items:[
+  { id:"kurabiye", s:"kurabiye", name:"Kurabiyeler", sub:"Çay saati", items:[
     { n:"Elmalı Kurabiye", u:"kg", p:750 },
-    { n:"Minik Çörekotlu Kurabiye", u:"", p:600 },
+    { n:"Minik Çörekotlu Tuzlu Kurabiye", u:"", p:700 },
+    { n:"Tuzlu Mahlep Kurabiye", u:"", p:800 },
     { n:"Un Kurabiyesi", u:"", p:600 },
     { n:"Mantar Kurabiye", u:"", p:600 },
     { n:"Starbucks Kurabiye", u:"", p:900 },
@@ -448,12 +460,12 @@ const MENU = [
     { n:"Çatlak Kurabiye", u:"kg", p:750 },
     { n:"Sirkeli Tuzlu Kurabiye", u:"kg", p:700, d:"Uzun raf ömürlü" },
   ]},
-  { id:"sekersiz", name:"Şeker İlavesiz", sub:"Daha hafif seçenekler", items:[
+  { id:"sekersiz", s:"şekersiz şeker ilavesiz", name:"Şeker İlavesiz", sub:"Daha hafif seçenekler", items:[
     { n:"Hurma Topu", u:"adet", p:45, d:"Şeker ilavesiz çikolata kaplamalı" },
     { n:"Yulaflı Kurabiye", u:"adet", p:45 },
     { n:"Dereotlu Poğaça", u:"adet", p:40 },
   ]},
-  { id:"konserve", name:"Konserve", sub:"Kış hazırlıkları", items:[
+  { id:"konserve", s:"konserve", name:"Konserve", sub:"Kış hazırlıkları", items:[
     { n:"Domates Konservesi", u:"660 cc", p:100 },
     { n:"Domates Konservesi", u:"1000 cc", p:135 },
     { n:"Menemenlik Konserve", u:"660 cc", p:145 },
@@ -470,7 +482,7 @@ MENU.forEach((c,i)=>{
     <div class="cat" id="${c.id}" data-cat>
       <div class="cat-h rv"><h3>${c.name}</h3><small>${c.sub}</small></div>
       <div class="list rv d1">${c.items.map(it=>`
-        <div class="item" data-s="${(it.n+' '+(it.d||'')).toLocaleLowerCase('tr-TR')}">
+        <div class="item">
           <div class="n">${it.n}${it.u?`<span class="u">${it.u}</span>`:''}</div>
           ${it.d?`<div class="d">${it.d}</div>`:''}
           <div class="p">${fmt(it.p)}<sup>₺</sup></div>
@@ -479,6 +491,12 @@ MENU.forEach((c,i)=>{
     </div>`);
 });
 
+/* ---------- yapışkan başlık + arama çubuğunun gerçek yüksekliği ---------- */
+const stickyH=()=>document.getElementById('top').offsetHeight+document.querySelector('.tabs-wrap').offsetHeight;
+const setSticky=()=>document.documentElement.style.setProperty('--sticky',stickyH()+'px');
+setSticky(); addEventListener('resize',setSticky);
+if(document.fonts) document.fonts.ready.then(setSticky);
+
 /* ---------- tabs: click → scroll, scroll → active ---------- */
 const tabs=[...document.querySelectorAll('.tab')], cats=[...document.querySelectorAll('[data-cat]')];
 function setActive(id){
@@ -486,22 +504,59 @@ function setActive(id){
     if(on) t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});
 }
 tabs.forEach(t=>t.addEventListener('click',()=>{
+  if(q.value){ q.value=''; search(); }          // aramada gizlenen kategoriye de gidilebilsin
   document.getElementById(t.dataset.t).scrollIntoView({behavior:'smooth',block:'start'});
 }));
 const spy=new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting) setActive(e.target.id); });
-},{rootMargin:'-150px 0px -60% 0px',threshold:0});
+},{rootMargin:'-185px 0px -60% 0px',threshold:0});
 cats.forEach(c=>spy.observe(c));
 
-/* ---------- search ---------- */
+/* ---------- search ----------
+   Büyük/küçük harf ve Türkçe karakter fark etmez (borek = Börek); ekler ve
+   yumuşama tolere edilir (börek ↔ böreği); hiç sonuç yoksa yazım hatası denenir. */
+const fold=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const words=s=>fold(s).split(/[^a-z0-9]+/).filter(Boolean);
+const harden=w=>w.replace(/g$/,'k').replace(/b$/,'p');          // böreğ(i) → börek
+function stem(w){
+  let m;
+  while((m=w.match(/^(.{3,})(?:l[ae]r[iı]?|s[iu])$/)||w.match(/^(.{4,})[iu]$/))) w=m[1];
+  return harden(w);
+}
+function dist(a,b){                                             // harf hatası sayısı
+  let row=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){ const next=[i];
+    for(let j=1;j<=b.length;j++) next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]!==b[j-1]));
+    row=next; }
+  return row[b.length];
+}
+const matches=(w,t)=>{                                          // w: aranan, t: üründeki kelime
+  if(w.length<3) return t.startsWith(w);
+  const st=stem(w), ts=stem(t);
+  return t.includes(w)||ts===st||(st.length>4&&ts.includes(st))   // kısa kökte tam eşleşme (mantı ≠ mantar)
+    ||(w.length===4&&/[iu]$/.test(w)&&t===harden(w.slice(0,-1))); // keki → kek
+};
+const fuzzy=(w,t)=>{ const max=w.length<5?0:w.length<8?1:2;
+  return matches(w,t)||(max>0&&dist(stem(w),stem(t))<=max); };
+const itemEls=[...document.querySelectorAll('.item')];
+const INDEX=MENU.flatMap(c=>c.items.map(it=>{
+  const ws=words([it.n,it.d||'',it.u,c.s||c.name].join(' ')).filter(t=>t!=='minimum'); // "mini" aramasına karışmasın
+  return {ws, joined:words(it.n).join('')};
+}));
 const q=document.getElementById('q'), empty=document.getElementById('empty');
+function search(){
+  const qs=words(q.value), glued=qs.join('');
+  const run=test=>INDEX.map(x=>qs.every(w=>x.ws.some(t=>test(w,t)))||(glued.length>4&&x.joined.includes(glued)));
+  let hit=run(matches);
+  if(!hit.includes(true)) hit=run(fuzzy);
+  itemEls.forEach((el,i)=>el.classList.toggle('hide',!hit[i]));
+  cats.forEach(c=>c.classList.toggle('hide',!c.querySelector('.item:not(.hide)')));
+  empty.classList.toggle('show',!hit.includes(true));
+}
 q.addEventListener('input',()=>{
-  const v=q.value.trim().toLocaleLowerCase('tr-TR'); let any=false;
-  cats.forEach(c=>{ let vis=0;
-    c.querySelectorAll('.item').forEach(it=>{const ok=!v||it.dataset.s.includes(v);it.classList.toggle('hide',!ok);if(ok)vis++;});
-    c.classList.toggle('hide',vis===0); if(vis) any=true;
-  });
-  empty.classList.toggle('show',!any);
+  search();
+  // sayfanın altındayken aranırsa sonuçların başına dön
+  if(menuEl.getBoundingClientRect().top<stickyH()) scrollTo({top:scrollY+menuEl.getBoundingClientRect().top-stickyH(),behavior:'instant'});
 });
 
 /* ---------- reveal on scroll ---------- */
