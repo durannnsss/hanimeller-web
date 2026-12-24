@@ -164,6 +164,34 @@ h1 em{font-style:italic;color:var(--gold)}
 .step p{font-size:.85rem;color:var(--ink-2)}
 .hint{text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
+/* ---------- müşteri yorumları ---------- */
+.voice{display:block;position:relative;margin-top:1.5rem;padding-top:1.1rem;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.2;color:var(--ink)}
+.voice::before{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;margin-left:-32px;background:var(--gold)}
+.voice small{display:block;margin-top:.35rem;font-family:var(--sans);font-style:normal;font-size:.78rem;color:var(--gold-text)}
+.voice small span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold-2)}
+.item .y{grid-column:1/-1;grid-row:3;margin-top:.3rem;padding-left:.7rem;border-left:2px solid var(--gold-2);font-family:var(--serif);font-style:italic;font-size:1.06rem;line-height:1.25;color:var(--ink-2)}
+.item .y small{font-family:var(--sans);font-style:normal;font-size:.72rem;color:var(--gold-text);white-space:nowrap}
+.voices{scroll-margin-top:56px;padding-bottom:.5rem}
+.track{position:relative;display:flex;align-items:flex-start;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.25rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 1.25rem .9rem;margin:0 -1.25rem}
+.track::-webkit-scrollbar{display:none}
+.chat{position:relative;flex:0 0 86%;max-width:340px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.45rem;padding:1.1rem .9rem;background:var(--cream-2);border:1px solid rgba(184,146,90,.3);border-radius:22px;font-size:.92rem;font-weight:400;line-height:1.4}
+.chat p,.chat img{max-width:86%;border-radius:5px 16px 16px 16px}
+.chat p{background:#fff;padding:.55rem .8rem}
+.chat img{width:100%;height:auto;border:4px solid #fff}
+.chat .us{align-self:flex-end;background:#dff3cf;border-radius:16px 5px 16px 16px}
+.src{margin-top:.5rem;font-size:.8rem;color:var(--muted);text-align:center}
+.reviews{padding-bottom:2rem}
+.says{display:grid;gap:.75rem}
+.say{padding:1.3rem 1.3rem 1.1rem;background:var(--paper);border:1px solid rgba(184,146,90,.3);border-radius:20px}
+.say blockquote{font-family:var(--serif);font-size:1.3rem;line-height:1.28}
+.say figcaption{margin-top:.6rem;font-size:.8rem;color:var(--gold-text)}
+.say.lead{background:linear-gradient(135deg,#fbf5e8,#f2e4cc);border-color:#c9a77b}
+.say.lead blockquote{font-size:1.6rem;line-height:1.2}
+@media (min-width:640px) and (max-width:999px){.says{grid-template-columns:repeat(2,1fr)}.say.lead{grid-column:1/-1}}
+
+/* dar pencerede fareyle de kaydırılabilsin (scrollbar-width/color verilirse Chrome bu çubuğu çizmez) */
+@media (max-width:999px) and (hover:hover) and (pointer:fine){.track,.steps-track{scrollbar-width:auto}.track::-webkit-scrollbar,.steps-track::-webkit-scrollbar{display:block;height:8px}.track::-webkit-scrollbar-thumb,.steps-track::-webkit-scrollbar-thumb{background:var(--gold-2);border-radius:8px}}
+
 /* ---------- contact ---------- */
 .contact{padding:1rem 0 2rem}
 .ccard{background:var(--ink);color:var(--cream);border-radius:26px;padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden}
@@ -260,6 +288,22 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
   .item .n{font-size:1.3rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:.45rem}.item .u{margin-left:0}.item .d{font-size:.88rem}.item .p{font-size:1.45rem}
   .note{font-size:.9rem;text-align:left}
 
+  .voice{max-width:27rem;margin-top:2.2rem;padding:.1rem 0 .1rem 1.2rem;font-size:1.55rem}
+  .voice::before{left:0;top:0;bottom:0;width:2px;height:auto;margin:0}
+  .voice:hover small{color:var(--ink)}
+  .voices{scroll-margin-top:40px;padding-bottom:0}
+  .track{display:grid;align-items:stretch;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:0;padding:0;overflow:visible}
+  .chat:first-child{grid-row:1/3}
+  .chat{max-width:none;padding:1.6rem 1.3rem;gap:.6rem;font-size:1rem}
+  .src{text-align:left;margin-top:1rem;font-size:.9rem}
+  .item{align-content:start}
+  .item .y{font-size:1.15rem}
+  .reviews{padding-bottom:0}
+  .says{grid-template-columns:1fr 1fr;gap:1.25rem}
+  .say{padding:1.7rem 1.7rem 1.4rem;display:flex;flex-direction:column}
+  .say figcaption{margin-top:auto;padding-top:.8rem;font-size:.9rem}
+  .say.lead{grid-row:1/3;padding:2.4rem}.say.lead blockquote{font-size:2.3rem;line-height:1.15}
+
   .steps{scroll-margin-top:96px}
   .steps .sec-h{padding-top:.5rem}
   .steps-track{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:0;padding:0;overflow:visible}
@@ -276,6 +320,7 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
 }
 @media (min-width:1800px) and (min-height:481px){html{font-size:112.5%}.wrap,.price-grid{width:min(100% - 8rem,1500px)}.arch-menu{max-width:490px}.price-grid{grid-template-columns:290px minmax(0,1fr)}}
 @media (min-width:2300px) and (min-height:481px){html{font-size:137.5%}.wrap,.price-grid{width:min(100% - 10rem,2000px)}.arch-menu{max-width:600px;border-radius:320px 320px 24px 24px}.arch-menu::before{border-radius:310px 310px 15px 15px}.price-grid{grid-template-columns:350px minmax(0,1fr)}h1{font-size:7rem}}
+@media (min-width:1000px) and (max-width:1199px) and (min-height:481px){.chat:first-child img{max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:30% 50%}}
 @media (min-width:1000px) and (max-width:1199px){.top nav .wide[href^="tel"],.top nav .wide[href="#surec"]{display:none}.top nav{gap:1.4rem}}
 </style>
 </head>
@@ -310,6 +355,7 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
         <a class="btn btn-gold" href="#fiyat">Fiyat Listesi</a>
         <a class="btn btn-line" href="#kampanyalar">Kampanyalar</a>
       </div>
+      <a class="voice" href="#yorumlar">“Bundan sonraki tek adresim sizsiniz.”<small>Bir müşterimizden · <span>Yorumları gör</span></small></a>
     </div>
     <aside class="arch-menu rv d1" aria-label="Mutfağımızdan seçmeler">
       <svg class="lotus" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 6c6 12 15 18 15 30a15 15 0 0 1-30 0C17 24 26 18 32 6z" opacity=".9"/><path d="M10 28c8 1 15 6 18 14-8 1-15-3-18-14zM54 28c-8 1-15 6-18 14 8 1 15-3 18-14z" opacity=".6"/><path d="M6 44c9-2 18 0 24 6-9 3-18 1-24-6zM58 44c-9-2-18 0-24 6 9 3 18 1 24-6z" opacity=".4"/></svg>
@@ -353,8 +399,8 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
     <article class="offer offer-feast rv">
       <div class="offer-label">10 kişilik · Kampanyalı menü</div>
       <h3>Kalabalık sofralar, ev yapımı lezzetler</h3>
-      <div class="offer-price"><del aria-label="Ürünler ayrı ayrı alındığında yaklaşık 4000 TL">4.000 ₺</del><strong>3.600 ₺</strong></div>
-      <small class="offer-note">Üstü çizili fiyat: ürünler ayrı ayrı alındığında yaklaşık tutar.</small>
+      <div class="offer-price"><del aria-label="Ürünler ayrı ayrı alındığında 4375 TL">4.375 ₺</del><strong>4.000 ₺</strong></div>
+      <small class="offer-note">Üstü çizili fiyat: cup tatlısı seçildiğinde ürünlerin ayrı ayrı toplamı.</small>
       <div class="offer-list">
       <h4>Sabit menü</h4>
       <ul>
@@ -371,8 +417,47 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
         <li>Cup tatlısı: 10 adet</li>
       </ul>
       </div>
-      <a class="btn btn-gold" href="https://wa.me/905442374072?text=Merhaba%2C%203.600%20TL%20olan%2010%20ki%C5%9Filik%20kampanyal%C4%B1%20men%C3%BC%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Menü için WhatsApp'tan yazın</a>
+      <a class="btn btn-gold" href="https://wa.me/905442374072?text=Merhaba%2C%204.000%20TL%20olan%2010%20ki%C5%9Filik%20kampanyal%C4%B1%20men%C3%BC%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Menü için WhatsApp'tan yazın</a>
     </article>
+  </div>
+</section>
+
+<section id="yorumlar" class="voices" aria-labelledby="voices-title">
+  <div class="wrap sec-h rv">
+    <div class="eyebrow">Müşterilerimizden</div>
+    <h2 id="voices-title">Sizden gelenler</h2>
+    <p>Siparişten sonra WhatsApp'ta yazdıklarınız.</p>
+    <div class="orn" aria-hidden="true">✦</div>
+  </div>
+  <div class="wrap">
+    <div class="track rv">
+      <div class="chat">
+        <img src="img/musteri-borek.jpg" width="470" height="400" alt="Müşterimizin çektiği fotoğraf: elinde susamlı bir börek, arkada börek dolu kutu" loading="lazy">
+        <p><span class="sr">Müşteri: </span>Hâlâ sıcak 👌</p>
+        <p class="us"><span class="sr">Hanımeller: </span>Evet ☺️ en sıcak ve en taze olacak şekilde yolluyoruz börekleri, umarım onları da beğenmişsinizdir.</p>
+        <p><span class="sr">Müşteri: </span>Bayıldım</p>
+        <p><span class="sr">Müşteri: </span>Tekrar ellerinize sağlık, bu bir başlangıç olsun. Arkadaşlarıma da tavsiye edeceğim ❣️</p>
+      </div>
+      <div class="chat">
+        <p><span class="sr">Müşteri: </span>Çok güzel, tertemiz, mis gibi. El lezzetiniz de beklediğim gibiydi.</p>
+        <p><span class="sr">Müşteri: </span>Çok yedim maalesef :)</p>
+        <p><span class="sr">Müşteri: </span>Hepsi tek tek çok güzeldi. Malzemeden kaçmamanız çok güzel. Çok sağ olun, güvendiğime değdi.</p>
+        <p class="us"><span class="sr">Hanımeller: </span>Beğenmenize çok sevindim 🥰 Müşteri memnuniyeti bizim için en önemlisi.</p>
+      </div>
+      <div class="chat">
+        <p class="us"><span class="sr">Hanımeller: </span>Merhabalar 🌸 Siparişleriniz hakkında yorumlarınızı bekliyorum.</p>
+        <p><span class="sr">Müşteri: </span>Merhabalar, her şey aşırı lezzetliydi. İsteklerimizi kale alıp ona göre siparişleri oluşturduğunuz için çok teşekkür ediyorum. En favorim içli köfteleriniz oldu. Oluşturduğunuz kampanya çok iyiydi.</p>
+      </div>
+      <div class="chat">
+        <p><span class="sr">Müşteri: </span>İyi akşamlar, ellerine sağlık. Arkadaşlarım çok beğendi, telefonunu paylaşıyorum sipariş için 🙂</p>
+        <p class="us"><span class="sr">Hanımeller: </span>İyi akşamlar, afiyet olsun 🌸 Beğenmenize çok sevindim. Bizim için referans çok önemli, desteğiniz için teşekkür ederiz.</p>
+      </div>
+      <div class="chat">
+        <p><span class="sr">Müşteri: </span>…Sade keke bayıldılar. Aşırı vanilya kokusu geliyordu, aroması çok güzeldi. Şerbetli kurabiyenizin tadı da çok güzeldi. Farklı lezzetler denemek açısından sipariş vermiştim ama bu saatten sonra favori kurabiyem oldu. Çocuklarım bayıldılar. Bundan sonra hep tercih edeceğim yer.</p>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">← kaydırın →</p>
+    <p class="src">Sayfadaki yorumlar gerçek müşteri mesajlarından alınmıştır; yazım hataları düzeltilmiş, bazıları kısaltılmıştır.</p>
   </div>
 </section>
 
@@ -425,6 +510,21 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
   </div>
 </section>
 
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="wrap sec-h rv">
+    <div class="eyebrow">Teşekkür ederiz</div>
+    <h2 id="reviews-title">Müşterilerimiz ne diyor?</h2>
+    <div class="orn" aria-hidden="true">✦</div>
+  </div>
+  <div class="wrap">
+    <div class="says rv">
+      <figure class="say lead"><blockquote>“Çok özenli, hijyenik yemeklerinizi güvenle tercih ediyorum. Güler yüzünüz ve samimiyetiniz için ayrıca teşekkürler.”</blockquote><figcaption>Instagram yorumu</figcaption></figure>
+      <figure class="say"><blockquote>“Dünkü siparişlerim çok güzeldi, tuzlu kurabiye ve tatlılarınız çok beğenildi. Ellerinize sağlık, tekrardan görüşmek üzere.”</blockquote><figcaption>WhatsApp mesajı</figcaption></figure>
+      <figure class="say"><blockquote>“Valla yoğunluktan yazamadım. Çok güzeldi, ellerinize sağlık.”</blockquote><figcaption>WhatsApp mesajı</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="iletisim" class="contact">
   <div class="wrap">
     <div class="ccard rv">
@@ -464,17 +564,18 @@ footer .brand{justify-content:center;font-size:1rem;margin-bottom:.4rem;color:va
    u: "kg" | "adet" | "porsiyon" | ""   d: açıklama (isteğe bağlı)
    k: ürünün aramada kullanılan, ekranda görünmeyen diğer adları (isteğe bağlı)
    s: aramada kategorideki TÜM ürünleri getirecek kelimeler
+   y: ürünün altında görünen gerçek müşteri yorumu (isteğe bağlı, aramaya girmez)
    ====================================================== */
 const MENU = [
   { id:"tuzlu", s:"tuzlu meze", name:"Tuzlular", sub:"Mezeler & Salatalar", items:[
-    { n:"Yaprak Sarma", u:"kg", p:850, d:"İncecik sarılmış, taptaze el yapımı" },
+    { n:"Yaprak Sarma", u:"kg", p:850, d:"İncecik sarılmış, taptaze el yapımı", y:"Sarmaya bayıldık, keşke daha fazla sipariş verseydim." },
     { n:"Lahana Sarması", u:"kg", p:1000, d:"Zeytinyağlı · Etli +250 ₺" },
     { n:"Kuru Dolma", u:"kg", p:850 },
     { n:"Girit Ezmesi", u:"kg", p:1000 },
     { n:"Mercimek Köftesi / Topları", u:"kg", p:650 },
     { n:"Fellah Köftesi", u:"kg", p:700 },
     { n:"Kısır", u:"kg", p:650 },
-    { n:"Kinoalı Kısır", u:"kg", p:750, d:"Glutensiz" },
+    { n:"Kinoalı Kısır", u:"kg", p:750, d:"Glutensiz", y:"Börek ve kinoalı kısırınızı çok beğendim." },
     { n:"Patates Salatası", u:"kg", p:600 },
     { n:"Hardallı Patates Salatası", u:"kg", p:750 },
     { n:"Rus Makarnası", u:"kg", p:700 },
@@ -489,7 +590,7 @@ const MENU = [
     { n:"Şakşuka", u:"kg", p:800 },
     { n:"Haydari", u:"kg", p:750 },
     { n:"Yoğurtlu Semizotu", u:"kg", p:750 },
-    { n:"İçli Köfte", u:"adet", p:75, d:"Minimum 10 adet" },
+    { n:"İçli Köfte", u:"adet", p:75, d:"Minimum 10 adet", y:"Her şey harikaydı… Meze, içli köfte, kek; herkes bayıldı." },
   ]},
   { id:"kanepe", s:"mini atıştırmalık davet", name:"Kanepe & Mini", sub:"Davetlik atıştırmalıklar", items:[
     { n:"Mini Burger", u:"adet", p:110, d:"Dana kıyma köfteli mini hamburger" },
@@ -500,7 +601,7 @@ const MENU = [
     { n:"Kaşar & Salam & Zeytin Ezmeli Kanepe", u:"adet", p:35 },
   ]},
   { id:"hamur", s:"hamur işi fırın", name:"Börek & Hamur İşi", sub:"Fırından", items:[
-    { n:"Çıtır Börek", u:"kg", p:850, d:"Ispanaklı · Peynirli · Patatesli — Kıymalı +150 ₺" },
+    { n:"Çıtır Börek", u:"kg", p:850, d:"Ispanaklı · Peynirli · Patatesli — Kıymalı +150 ₺", y:"Börekler çok lezzetliydi, çıtır çıtırdı." },
     { n:"Muska Böreği", u:"adet", p:70, d:"Minimum 10 adet" },
     { n:"Sakallı Poğaça", u:"adet", p:40 },
     { n:"Poğaça Çeşitleri", u:"adet", p:35, d:"Peynirli · Sade · Haşhaşlı · Zeytinli" },
@@ -512,7 +613,7 @@ const MENU = [
   ]},
   { id:"kek", s:"kek", name:"Kekler", sub:"Ev usulü", items:[
     { n:"Islak Kek", u:"kg", p:650 },
-    { n:"Sade / Mozaik Kek", u:"kg", p:600 },
+    { n:"Sade / Mozaik Kek", u:"kg", p:600, y:"Mozaik kek ve börek harikaydı." },
     { n:"Kakaolu Kek", u:"kg", p:500 },
     { n:"Limonlu / Havuçlu Kek", u:"kg", p:550 },
     { n:"Orman Meyveli Crumble Kek", u:"kg", p:800 },
@@ -527,7 +628,7 @@ const MENU = [
     { n:"Şekerpare", u:"kg", p:700 },
     { n:"Triliçe", u:"kg", p:1000 },
     { n:"Profiterol", u:"kg", p:800 },
-    { n:"Cheesecake (Bütün)", u:"", p:1500 },
+    { n:"Cheesecake (Bütün)", u:"", p:1500, k:"orman meyveli", y:"Orman meyveli cheesecake’e herkes bayıldı." },
     { n:"Mini Cheesecake", u:"adet", p:70, d:"Frambuazlı veya limonlu" },
     { n:"Porsiyonluk Tart", u:"adet", p:150 },
     { n:"Tartolet", u:"adet", p:30 },
@@ -542,6 +643,7 @@ const MENU = [
     { n:"Elmalı Kurabiye", u:"kg", p:750 },
     { n:"Minik Çörekotlu Tuzlu Kurabiye", u:"kg", p:700 },
     { n:"Tuzlu Mahlep Kurabiye", u:"kg", p:800 },
+    { n:"Zencefilli Kurabiye", u:"kg", p:900, d:"Glazür dahil" },
     { n:"Un Kurabiyesi", u:"kg", p:600 },
     { n:"Mantar Kurabiye", u:"kg", p:600 },
     { n:"Starbucks Kurabiye", u:"adet", p:90 },
@@ -577,6 +679,7 @@ MENU.forEach((c,i)=>{
           <div class="n">${it.n}${it.u?`<span class="u">${it.u}</span>`:''}</div>
           ${it.d?`<div class="d">${it.d}</div>`:''}
           <div class="p">${fmt(it.p)}<sup>₺</sup></div>
+          ${it.y?`<div class="y">“${it.y}” <small>müşteri yorumu</small></div>`:''}
         </div>`).join('')}
       </div>
     </div>`);
